@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Fetches embeddable Hindu devotional videos via the official YouTube Data API v3
-and updates catalog.json in this repository.
+Updates catalog.json in this repository:
+1. Auto-scans wallpapers/<deity>/ for .jpg/.jpeg/.png/.webp images and builds CDN URLs.
+2. If YOUTUBE_API_KEY is set, fetches embeddable devotional videos via the official
+   YouTube Data API v3 and updates the tracks array.
 
-Runs in GitHub Actions with YOUTUBE_API_KEY stored in GitHub Secrets.
 Zero API keys are ever shipped in the Flutter app.
 """
 import datetime
@@ -14,12 +15,29 @@ import sys
 import urllib.parse
 import urllib.request
 
-API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
-if not API_KEY:
-    print("ERROR: YOUTUBE_API_KEY environment variable is not set.", file=sys.stderr)
-    sys.exit(1)
+REPO_ROOT = os.path.dirname(os.path.dirname(__file__))
+CATALOG_PATH = os.path.join(REPO_ROOT, "catalog.json")
+WALLPAPERS_DIR = os.path.join(REPO_ROOT, "wallpapers")
+CDN_BASE = "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main"
 
-CATALOG_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "catalog.json")
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+DEITY_LABELS = {
+    "ganesh": ("श्री गणेश", "Shri Ganesh", "assets/images/ganesh_ji.jpg"),
+    "hanuman": ("श्री हनुमान", "Shri Hanuman", "assets/images/hanuman_ji.jpg"),
+    "shiv": ("भगवान शिव", "Lord Shiva", "assets/images/shiv_ji.jpg"),
+    "krishna": ("राधा कृष्ण", "Radha Krishna", "assets/images/radha_krishna.jpg"),
+    "ram": ("श्री राम", "Shri Ram", "assets/images/hanuman_ji.jpg"),
+    "durga": ("माँ दुर्गा", "Maa Durga", "assets/images/puja_thali.jpg"),
+    "lakshmi": ("माँ लक्ष्मी", "Maa Lakshmi", "assets/images/puja_thali.jpg"),
+    "saraswati": ("माँ सरस्वती", "Maa Saraswati", "assets/images/puja_thali.jpg"),
+    "vishnu": ("भगवान विष्णु", "Lord Vishnu", "assets/images/puja_thali.jpg"),
+    "shani": ("शनि देव", "Shani Dev", "assets/images/shiv_ji.jpg"),
+    "surya": ("सूर्य देव", "Surya Dev", "assets/images/puja_thali.jpg"),
+    "kartikeya": ("भगवान कार्तिकेय", "Lord Kartikeya", "assets/images/puja_thali.jpg"),
+    "sai_baba": ("शिरडी साईं बाबा", "Shirdi Sai Baba", "assets/images/puja_thali.jpg"),
+    "general": ("मंदिर एवं भक्ति", "Temple & Bhakti", "assets/images/puja_thali.jpg"),
+}
 
 DEITIES = [
     ("ganesh", "Lord Ganesh", "assets/images/ganesh_ji.jpg"),
@@ -39,7 +57,46 @@ CATEGORIES = [
 ]
 
 
-def fetch_videos(query: str, max_results: int = 12):
+def scan_wallpapers(existing_wallpapers):
+    """Scans wallpapers/<deity>/ folders and merges with any non-folder entries."""
+    found = []
+    seen_ids = set()
+
+    if os.path.isdir(WALLPAPERS_DIR):
+        for deity_id in sorted(os.listdir(WALLPAPERS_DIR)):
+            folder = os.path.join(WALLPAPERS_DIR, deity_id)
+            if not os.path.isdir(folder):
+                continue
+            hi_name, en_name, fallback_asset = DEITY_LABELS.get(
+                deity_id, (deity_id.title(), deity_id.title(), "assets/images/puja_thali.jpg")
+            )
+            for fname in sorted(os.listdir(folder)):
+                if fname.startswith(".") or not fname.lower().endswith(IMAGE_EXTS):
+                    continue
+                stem = os.path.splitext(fname)[0]
+                pretty = stem.replace("_", " ").replace("-", " ").title()
+                wp_id = f"wp_{deity_id}_{stem}".lower()
+                if wp_id in seen_ids:
+                    continue
+                seen_ids.add(wp_id)
+                rel_path = f"wallpapers/{deity_id}/{urllib.parse.quote(fname)}"
+                found.append({
+                    "id": wp_id,
+                    "deityId": deity_id,
+                    "titleHi": f"{hi_name} वॉलपेपर",
+                    "titleEn": f"{en_name} • {pretty}",
+                    "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+                    "subtitleEn": "HD Wallpaper • Free Download",
+                    "imageUrl": f"{CDN_BASE}/{rel_path}",
+                    "imageAsset": fallback_asset,
+                })
+
+    if found:
+        return found
+    return existing_wallpapers
+
+
+def fetch_videos(api_key: str, query: str, max_results: int = 12):
     params = urllib.parse.urlencode({
         "part": "snippet",
         "type": "video",
@@ -47,7 +104,7 @@ def fetch_videos(query: str, max_results: int = 12):
         "safeSearch": "strict",
         "maxResults": str(max_results),
         "q": query,
-        "key": API_KEY,
+        "key": api_key,
     })
     url = f"https://www.googleapis.com/youtube/v3/search?{params}"
     req = urllib.request.Request(url, headers={"Accept": "application/json"})
@@ -56,17 +113,15 @@ def fetch_videos(query: str, max_results: int = 12):
     return data.get("items", [])
 
 
-def main():
-    existing = {"version": 2, "wallpapers": [], "ringtones": [], "tracks": []}
-    if os.path.exists(CATALOG_PATH):
-        with open(CATALOG_PATH, "r", encoding="utf-8") as f:
-            existing = json.load(f)
+def update_tracks(existing_tracks, api_key: str):
+    if not api_key:
+        print("INFO: YOUTUBE_API_KEY not set — keeping existing tracks unchanged.")
+        return existing_tracks
 
     tracks = []
     seen_ids = set()
 
-    # Keep any existing curated tracks that don't come from automated yt_ entries
-    for t in existing.get("tracks", []):
+    for t in existing_tracks:
         tid = t.get("id", "")
         if not tid.startswith("yt_"):
             yt_id = t.get("youtubeId")
@@ -78,7 +133,7 @@ def main():
         for cat_id, cat_query, cat_hi, cat_en in CATEGORIES:
             q = f"{deity_query} {cat_query}"
             try:
-                items = fetch_videos(q, max_results=12)
+                items = fetch_videos(api_key, q, max_results=12)
             except Exception as exc:
                 print(f"WARN: failed query '{q}': {exc}", file=sys.stderr)
                 continue
@@ -120,12 +175,24 @@ def main():
                 })
                 added += 1
             print(f"{deity_id}/{cat_id}: added {added} videos")
+    return tracks
+
+
+def main():
+    existing = {"version": 2, "wallpapers": [], "ringtones": [], "tracks": []}
+    if os.path.exists(CATALOG_PATH):
+        with open(CATALOG_PATH, "r", encoding="utf-8") as f:
+            existing = json.load(f)
+
+    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    wallpapers = scan_wallpapers(existing.get("wallpapers", []))
+    tracks = update_tracks(existing.get("tracks", []), api_key)
 
     updated = {
         "version": existing.get("version", 2),
         "updatedAt": datetime.date.today().isoformat(),
-        "note": "Auto-updated via GitHub Actions using official YouTube Data API v3. Zero API keys in Flutter.",
-        "wallpapers": existing.get("wallpapers", []),
+        "note": "Auto-updated via GitHub Actions (wallpapers auto-scan + YouTube Data API v3). Zero API keys in Flutter.",
+        "wallpapers": wallpapers,
         "ringtones": existing.get("ringtones", []),
         "tracks": tracks,
     }
@@ -134,7 +201,7 @@ def main():
         json.dump(updated, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print(f"Total tracks written: {len(tracks)}")
+    print(f"Wallpapers: {len(wallpapers)} | Tracks: {len(tracks)}")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,9 @@ on:
   schedule:
     # Every Sunday at 02:00 UTC (07:30 IST)
     - cron: '0 2 * * 0'
+  push:
+    paths:
+      - 'wallpapers/**'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch YouTube Data API v3 catalog
+      - name: Update catalog.json (wallpapers + YouTube Data API v3)
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python3 scripts/update_catalog.py
