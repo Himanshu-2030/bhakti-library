@@ -4,38 +4,144 @@
   "note": "Auto-updated via GitHub Actions (wallpapers auto-scan + YouTube Data API v3). Zero API keys in Flutter.",
   "wallpapers": [
     {
-      "id": "wp_temple_diya_unsplash",
-      "titleHi": "प्रातः आरती दीप दर्शन",
-      "titleEn": "Morning Temple Diya Darshan",
-      "subtitleHi": "HD फोटो • फ्री इस्तेमाल के लिए",
-      "subtitleEn": "HD Photo • Free to Use",
-      "imageUrl": "https://images.unsplash.com/photo-1604423043492-41303788de80?auto=format&fit=crop&w=1080&q=80",
+      "id": "wp_durga_durga_01",
+      "deityId": "durga",
+      "titleHi": "माँ दुर्गा वॉलपेपर",
+      "titleEn": "Maa Durga • Durga 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/durga/durga_01.webp",
       "imageAsset": "assets/images/puja_thali.jpg"
     },
     {
-      "id": "wp_varanasi_ghat_unsplash",
-      "titleHi": "काशी विश्वनाथ संध्या आरती",
-      "titleEn": "Kashi Ganga Aarti Darshan",
-      "subtitleHi": "HD फोटो • वाराणसी",
-      "subtitleEn": "HD Photo • Varanasi",
-      "imageUrl": "https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1080&q=80",
-      "imageAsset": "assets/images/shiv_ji.jpg"
+      "id": "wp_durga_durga_sher_02",
+      "deityId": "durga",
+      "titleHi": "माँ दुर्गा वॉलपेपर",
+      "titleEn": "Maa Durga • Durga Sher 02",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/durga/durga_sher_02.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
     },
     {
-      "id": "wp_mandir_ganesh",
-      "titleHi": "गजानन मंदिर दर्शन",
-      "titleEn": "Gajanan Mandir Darshan",
-      "subtitleHi": "HD फोटो • श्री गणेश",
-      "subtitleEn": "HD Art • Shri Ganesh",
-      "imageAsset": "assets/images/mandir_ganesh.jpg"
+      "id": "wp_durga_kaali_maa_01",
+      "deityId": "durga",
+      "titleHi": "माँ दुर्गा वॉलपेपर",
+      "titleEn": "Maa Durga • Kaali Maa 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/durga/kaali_maa_01.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
     },
     {
-      "id": "wp_mandir_krishna",
-      "titleHi": "बाँके बिहारी मंदिर दर्शन",
-      "titleEn": "Banke Bihari Mandir Darshan",
-      "subtitleHi": "HD फोटो • श्री कृष्ण",
-      "subtitleEn": "HD Art • Shri Krishna",
-      "imageAsset": "assets/images/mandir_krishna.jpg"
+      "id": "wp_durga_kali_maa_02",
+      "deityId": "durga",
+      "titleHi": "माँ दुर्गा वॉलपेपर",
+      "titleEn": "Maa Durga • Kali Maa 02",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/durga/kali_maa_02.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_durga_maa_durga_03",
+      "deityId": "durga",
+      "titleHi": "माँ दुर्गा वॉलपेपर",
+      "titleEn": "Maa Durga • Maa Durga 03",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/durga/maa_durga_03.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_01",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_01.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_01",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_01.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_02",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 02",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_02.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_03",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 03",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_03.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_04",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 04",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_04.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_05",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 05",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_05.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_divine_ai_06",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Divine Ai 06",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/divine_ai_06.jpg",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_general_indra_dev_01",
+      "deityId": "general",
+      "titleHi": "मंदिर एवं भक्ति वॉलपेपर",
+      "titleEn": "Temple & Bhakti • Indra Dev 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/general/indra_dev_01.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_saraswati_saraswati_01",
+      "deityId": "saraswati",
+      "titleHi": "माँ सरस्वती वॉलपेपर",
+      "titleEn": "Maa Saraswati • Saraswati 01",
+      "subtitleHi": "HD वॉलपेपर • डाउनलोड करें",
+      "subtitleEn": "HD Wallpaper • Free Download",
+      "imageUrl": "https://cdn.jsdelivr.net/gh/Himanshu-2030/bhakti-library@main/wallpapers/saraswati/saraswati_01.webp",
+      "imageAsset": "assets/images/puja_thali.jpg"
     }
   ],
   "ringtones": [
