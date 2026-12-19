@@ -1,0 +1,247 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-16",
+  "note": "Host this file on GitHub and serve via https://cdn.jsdelivr.net/gh/<USER>/<REPO>@main/catalog.json. Replace or add Unsplash/Pixabay image URLs and GitHub/Archive.org CC0 audio URLs.",
+  "wallpapers": [
+    {
+      "id": "wp_temple_diya_unsplash",
+      "titleHi": "प्रातः आरती दीप दर्शन",
+      "titleEn": "Morning Temple Diya Darshan",
+      "subtitleHi": "HD फोटो • फ्री इस्तेमाल के लिए",
+      "subtitleEn": "HD Photo • Free to Use",
+      "imageUrl": "https://images.unsplash.com/photo-1604423043492-41303788de80?auto=format&fit=crop&w=1080&q=80",
+      "imageAsset": "assets/images/puja_thali.jpg"
+    },
+    {
+      "id": "wp_varanasi_ghat_unsplash",
+      "titleHi": "काशी विश्वनाथ संध्या आरती",
+      "titleEn": "Kashi Ganga Aarti Darshan",
+      "subtitleHi": "HD फोटो • वाराणसी",
+      "subtitleEn": "HD Photo • Varanasi",
+      "imageUrl": "https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1080&q=80",
+      "imageAsset": "assets/images/shiv_ji.jpg"
+    },
+    {
+      "id": "wp_mandir_ganesh",
+      "titleHi": "गजानन मंदिर दर्शन",
+      "titleEn": "Gajanan Mandir Darshan",
+      "subtitleHi": "HD फोटो • श्री गणेश",
+      "subtitleEn": "HD Art • Shri Ganesh",
+      "imageAsset": "assets/images/mandir_ganesh.jpg"
+    },
+    {
+      "id": "wp_mandir_krishna",
+      "titleHi": "बाँके बिहारी मंदिर दर्शन",
+      "titleEn": "Banke Bihari Mandir Darshan",
+      "subtitleHi": "HD फोटो • श्री कृष्ण",
+      "subtitleEn": "HD Art • Shri Krishna",
+      "imageAsset": "assets/images/mandir_krishna.jpg"
+    }
+  ],
+  "ringtones": [
+    {
+      "id": "rt_temple_morning_bell",
+      "titleHi": "प्रातः मंदिर घंटानाद",
+      "titleEn": "Morning Temple Bell Chime",
+      "durationLabel": "00:18",
+      "tagHi": "रिंगटोन लगाएं",
+      "tagEn": "Set Ringtone",
+      "audioAsset": "assets/audio/temple_bell_shankh.wav",
+      "isAlarmRecommended": false
+    },
+    {
+      "id": "rt_brahma_muhurt_flute",
+      "titleHi": "ब्रह्म मुहूर्त बांसुरी धुन",
+      "titleEn": "Brahma Muhurt Flute Ringtone",
+      "durationLabel": "00:28",
+      "tagHi": "अलार्म टोन",
+      "tagEn": "Alarm Tone",
+      "audioAsset": "assets/audio/krishna_flute.wav",
+      "isAlarmRecommended": true
+    }
+  ],
+  "tracks": [
+    {
+      "id": "vakratunda_mahakaya",
+      "titleHi": "वक्रतुंड महाकाय (गणेश मंत्र)",
+      "titleEn": "Vakratunda Mahakaya (Ganesh Mantra)",
+      "subtitleHi": "गणेश मंत्र • 04:10",
+      "subtitleEn": "Ganesh Mantra • 04:10",
+      "authorHi": "वैदिक परंपरा",
+      "authorEn": "Vedic Tradition",
+      "deityId": "ganesh",
+      "category": "mantra",
+      "durationSeconds": 30,
+      "imageAsset": "assets/images/ganesh_ji.jpg",
+      "audioAsset": "assets/audio/om_meditation.wav",
+      "lyricsTagHi": "गणेश मंत्र",
+      "lyricsTagEn": "Ganesh Mantra",
+      "stanzasHi": [
+        "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+        "ॐ गं गणपतये नमो नमः।\nश्री सिद्धिविनायक नमो नमः॥"
+      ],
+      "stanzasEn": [
+        "Vakratunda Mahakaya Suryakoti Samaprabha |\nNirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada ||",
+        "Om Gam Ganapataye Namo Namah |\nShri Siddhivinayak Namo Namah ||"
+      ]
+    },
+    {
+      "id": "ganesh_chalisa",
+      "titleHi": "श्री गणेश चालीसा",
+      "titleEn": "Shri Ganesh Chalisa",
+      "subtitleHi": "चालीसा • 08:15",
+      "subtitleEn": "Chalisa • 08:15",
+      "authorHi": "पारंपरिक पाठ",
+      "authorEn": "Traditional Path",
+      "deityId": "ganesh",
+      "category": "chalisa",
+      "durationSeconds": 30,
+      "imageAsset": "assets/images/ganesh_ji.jpg",
+      "audioAsset": "assets/audio/om_meditation.wav",
+      "lyricsTagHi": "दोहा और चौपाई",
+      "lyricsTagEn": "Doha & Chaupai",
+      "stanzasHi": [
+        "जय गणपति सद्गुण सदन, कविवर बदन कृपाल।\nविघ्न हरण मंगल करण, जय जय गिरिजालाल॥",
+        "जय जय जय गणपति गणराजू। मंगल भरण करण शुभ काजू॥"
+      ],
+      "stanzasEn": [
+        "Jai Ganapati Sadgun Sadan, Kavivar Badan Kripal |\nVighna Haran Mangal Karan, Jai Jai Girijalal ||"
+      ]
+    },
+    {
+      "id": "hanuman_ashtak_catalog",
+      "titleHi": "संकट मोचन हनुमानाष्टक",
+      "titleEn": "Sankat Mochan Hanumanashtak",
+      "subtitleHi": "भजन • 06:10",
+      "subtitleEn": "Bhajan • 06:10",
+      "authorHi": "गोस्वामी तुलसीदास",
+      "authorEn": "Goswami Tulsidas",
+      "deityId": "hanuman",
+      "category": "bhajan",
+      "durationSeconds": 30,
+      "imageAsset": "assets/images/hanuman_ji.jpg",
+      "audioAsset": "assets/audio/om_meditation.wav",
+      "lyricsTagHi": "अष्टक पाठ",
+      "lyricsTagEn": "Ashtak Stotra",
+      "stanzasHi": [
+        "बाल समय रवि भक्षि लियो तब, तीनहुँ लोक भयो अँधियारो।\nताहि सों त्रास भयो जग को, यह संकट काहु सों जात न टारो॥",
+        "को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो॥"
+      ],
+      "stanzasEn": [
+        "Bal Samay Ravi Bhakshi Liyo Tab, Tinhun Lok Bhayo Andhiyaro |\nKo Nahi Janat Hai Jag Mein Kapi, Sankatmochan Naam Tiharo ||"
+      ]
+    },
+    {
+      "id": "bajrang_baan",
+      "titleHi": "श्री बजरंग बाण",
+      "titleEn": "Shri Bajrang Baan",
+      "subtitleHi": "मंत्र • 07:40",
+      "subtitleEn": "Mantra • 07:40",
+      "authorHi": "पारंपरिक पाठ",
+      "authorEn": "Traditional Path",
+      "deityId": "hanuman",
+      "category": "mantra",
+      "durationSeconds": 30,
+      "imageAsset": "assets/images/hanuman_ji.jpg",
+      "audioAsset": "assets/audio/temple_bell_shankh.wav",
+      "lyricsTagHi": "हनुमान स्तुति",
+      "lyricsTagEn": "Hanuman Stuti",
+      "stanzasHi": [
+        "निश्चय प्रेम प्रतीति ते, बिनय करैं सनमान।\nतेहि के कारज सकल शुभ, सिद्ध करैं हनुमान॥"
+      ],
+      "stanzasEn": [
+        "Nishchay Prem Pratiti Te, Binay Karai Sanmaan |\nTehi Ke Karaj Sakal Shubh, Siddh Karai Hanuman ||"
+      ]
+    },
+    {
+      "id": "shiv_chalisa",
+      "titleHi": "श्री शिव चालीसा",
+      "titleEn": "Shri Shiv Chalisa",
+      "subtitleHi": "चालीसा • 08:50",
+      "subtitleEn": "Chalisa • 08:50",
+      "authorHi": "अयोध्यादास",
+      "authorEn": "Ayodhyadas",
+      "deityId": "shiv",
+      "category": "chalisa",
+      "durationSeconds": 30,
+      "imageAsset": "assets/images/shiv_ji.jpg",
+      "audioAsset": "assets/audio/temple_bell_shankh.wav",
+      "lyricsTagHi": "शिव चालीसा",
+      "lyricsTagEn": "Shiv Chalisa",
+      "stanzasHi": [
+        "जय गणेश गिरिजा सुवन, मंगल मूल सुजान।\nकहत अयोध्यादास तुम, देहु अभय वरदान॥",
+        "जय गिरिजा पति दीन दयाला। सदा करत संतन प्रतिपाला॥"
+      ],
+      "stanzasEn": [
+        "Jai Ganesh Girija Suvan, Mangal Mool Sujan |\nKahat Ayodhyadas Tum, Dehu Abhay Vardaan ||"
+      ]
+    },
+    {
+      "id": "shiv_tandav_stuti",
+      "titleHi": "ॐ नमः शिवाय (धुन १०८ जाप)",
+      "titleEn": "Om Namah Shivaya (108 Chant)",
+      "subtitleHi": "शिव भजन • 05:30",
+      "subtitleEn": "Shiv Bhajan • 05:30",
+      "authorHi": "कैलाश भक्ति धुन",
+      "authorEn": "Kailash Bhakti Tune",
+      "deityId": "shiv",
+      "category": "bhajan",
+      "durationSeconds": 24,
+      "imageAsset": "assets/images/shiv_ji.jpg",
+      "audioAsset": "assets/audio/om_meditation.wav",
+      "lyricsTagHi": "पंचाक्षर मंत्र",
+      "lyricsTagEn": "Panchakshara Chant",
+      "stanzasHi": [
+        "ॐ नमः शिवाय, ॐ नमः शिवाय।\nहर हर भोले नमः शिवाय॥"
+      ],
+      "stanzasEn": [
+        "Om Namah Shivaya, Om Namah Shivaya |\nHar Har Bhole Namah Shivaya ||"
+      ]
+    },
+    {
+      "id": "govind_mero_hai",
+      "titleHi": "गोविन्द मेरो है गोपाल मेरो है",
+      "titleEn": "Govind Mero Hai Gopal Mero Hai",
+      "subtitleHi": "कृष्ण भजन • 06:20",
+      "subtitleEn": "Krishna Bhajan • 06:20",
+      "authorHi": "वृन्दावन संकीर्तन",
+      "authorEn": "Vrindavan Sankirtan",
+      "deityId": "krishna",
+      "category": "bhajan",
+      "durationSeconds": 28,
+      "imageAsset": "assets/images/radha_krishna.jpg",
+      "audioAsset": "assets/audio/krishna_flute.wav",
+      "lyricsTagHi": "राधे कृष्ण भजन",
+      "lyricsTagEn": "Radhe Krishna Bhajan",
+      "stanzasHi": [
+        "गोविन्द मेरो है, गोपाल मेरो है।\nश्री बाँके बिहारी नंदलाल मेरो है॥"
+      ],
+      "stanzasEn": [
+        "Govind Mero Hai, Gopal Mero Hai |\nShri Banke Bihari Nandlal Mero Hai ||"
+      ]
+    },
+    {
+      "id": "kunj_bihari_aarti",
+      "titleHi": "आरती कुंजबिहारी की",
+      "titleEn": "Aarti Kunj Bihari Ki",
+      "subtitleHi": "कृष्ण आरती • 05:15",
+      "subtitleEn": "Krishna Aarti • 05:15",
+      "authorHi": "पारंपरिक आरती",
+      "authorEn": "Traditional Aarti",
+      "deityId": "krishna",
+      "category": "aarti",
+      "durationSeconds": 24,
+      "imageAsset": "assets/images/radha_krishna.jpg",
+      "audioAsset": "assets/audio/aarti_chimes.wav",
+      "youtubeId": "EMO1AT1UQf0",
+      "lyricsTagHi": "कुंजबिहारी आरती",
+      "lyricsTagEn": "Kunj Bihari Aarti",
+      "stanzasHi": [
+        "आरती कुंजबिहारी की, श्री गिरधर कृष्ण मुरारी की॥\nगले में बैजंती माला, बजावै मुरली मधुर बाला॥"
+      ],
+      "stanzasEn": [
+        "Aarti Kunj Bihari Ki, Shri Girdhar Krishna Murari Ki ||\nGale Mein Baijanti Mala, Bajavai Murali Madhur Bala ||"
+      ]
+    }
+  ]
+}
